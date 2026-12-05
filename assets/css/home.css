@@ -1,0 +1,55 @@
+/* ---------- Hero slideshow ---------- */
+.hero { position: relative; color: var(--white); text-align: center; overflow: hidden; background: var(--green-dark); min-height: 600px; display: flex; align-items: center; padding: 6rem 0 7rem; }
+.hero::after { z-index: 1; }
+.hero-slides, .hero-slide { position: absolute; inset: 0; }
+.hero-slide { background-size: cover; background-position: center; opacity: 0; transition: opacity 1.2s ease; }
+.hero-slide.active { opacity: 1; }
+.hero-slides::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(11, 61, 32, 0.86), rgba(19, 92, 49, 0.78)); }
+.hero-content { position: relative; z-index: 2; display: grid; }
+.hero-text { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s; }
+.hero-text.active { opacity: 1; visibility: visible; transform: none; }
+.hero-kicker { color: var(--gold); letter-spacing: 4px; text-transform: uppercase; font-size: 0.85rem; }
+.hero h1, .hero-title { font-family: var(--font-heading); color: var(--white); font-size: clamp(2.3rem, 6vw, 4.2rem); margin: 0.5rem 0; font-weight: 700; line-height: 1.25; }
+.hero-urdu { font-size: 1.6rem; color: var(--gold); margin: 0.5rem 0; }
+.hero-tagline { font-size: 1.1rem; color: #e2f2e5; margin: 0 auto 2rem; max-width: 620px; }
+.hero .btn { margin: 0.3rem; }
+.hero .btn-outline-light:hover { color: var(--green-dark); }
+.hero-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.4); background: rgba(255, 255, 255, 0.1); color: #fff; font-size: 1.2rem; transition: var(--transition); }
+.hero-arrow:hover { background: var(--gold); color: var(--green-dark); border-color: var(--gold); }
+.hero-prev { left: 1.2rem; }
+.hero-next { right: 1.2rem; }
+.hero-dots { position: absolute; bottom: 4.6rem; left: 0; right: 0; display: flex; justify-content: center; gap: 0.6rem; z-index: 3; }
+.hero-dots button { width: 12px; height: 12px; padding: 0; border-radius: 50%; border: 2px solid var(--gold); background: transparent; transition: var(--transition); }
+.hero-dots button.active { background: var(--gold); width: 30px; border-radius: 12px; }
+
+/* ---------- Stats bar ---------- */
+.stats { margin-top: -3.5rem; position: relative; z-index: 4; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--gold); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.stat { text-align: center; padding: 1.6rem 1rem; border-right: 1px solid rgba(11, 61, 32, 0.15); }
+.stat:last-child { border-right: 0; }
+.stat strong { display: block; font-family: var(--font-heading); font-size: 2.3rem; color: var(--green-dark); line-height: 1.2; }
+.stat strong.stat-text { font-size: 1.5rem; padding: 0.55rem 0; }
+.stat span { font-size: 0.85rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--green-dark); }
+
+/* ---------- Gallery preview ---------- */
+.preview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.preview-item { position: relative; overflow: hidden; border: 0; padding: 0; border-radius: var(--radius); aspect-ratio: 4 / 3; cursor: zoom-in; background: #dfe8e2; }
+.preview-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.preview-item:hover img { transform: scale(1.08); }
+.preview-item span { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.4rem 1rem 0.7rem; text-align: left; color: #fff; font-size: 0.9rem; background: linear-gradient(transparent, rgba(6, 30, 16, 0.85)); }
+
+.level-classes { color: var(--gold-dark); font-weight: 600; font-size: 0.85rem; margin-bottom: 0.4rem; }
+.steps-note { text-align: center; margin-top: 2rem; color: var(--text-soft); }
+
+@media (max-width: 991px) {
+  .hero { min-height: 560px; }
+  .hero-arrow { display: none; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(2) { border-right: 0; }
+  .stat:nth-child(-n + 2) { border-bottom: 1px solid rgba(11, 61, 32, 0.15); }
+  .preview-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 575px) {
+  .preview-grid { grid-template-columns: 1fr; }
+  .hero { padding-top: 4rem; }
+}

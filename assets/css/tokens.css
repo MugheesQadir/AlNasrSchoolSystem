@@ -1,0 +1,31 @@
+/* Colours, fonts and spacing for the whole website.
+   Change a value here and every page changes. */
+:root {
+  /* Colours from the school monogram */
+  --green: #135c31;
+  --green-dark: #0b3d20;
+  --green-light: #1f7a45;
+  --gold: #f6c613;
+  --gold-dark: #d9a90a;
+  --sky: #4aa3e0;
+  --sky-soft: #e6f1fb;
+  --white: #ffffff;
+  --cream: #fafaf5;
+  --text: #1f2a24;
+  --text-soft: #5b6b62;
+
+  /* Fonts */
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Poppins", sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", serif;
+
+  /* Spacing and shape */
+  --space-sm: 0.75rem;
+  --space-md: 1.5rem;
+  --space-lg: 3rem;
+  --space-xl: 5rem;
+  --radius: 12px;
+  --shadow: 0 10px 30px rgba(11, 61, 32, 0.12);
+  --shadow-lg: 0 20px 50px rgba(11, 61, 32, 0.22);
+  --transition: 0.3s ease;
+}
